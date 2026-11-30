@@ -20,7 +20,7 @@ function openTable(id, keepSearch) {
   let matchingProducts=productQuery?availableProducts.filter(p=>p.name.toLocaleLowerCase('es-AR').includes(productQuery)):[];
   let choices=canEdit?'<div class="modal-section"><h3>Agregar productos</h3><input class="input modal-search" id="productSearch" data-table="'+id+'" type="search" placeholder="Buscar producto por nombre" aria-label="Buscar producto por nombre" value="'+esc(modalProductSearch)+'"><div class="menu-list" id="productResults">'+matchingProducts.map(p=>productOptionMarkup(p,id)).join('')+'</div><div class="empty" id="noProductResults" '+(matchingProducts.length?'hidden':'')+'>'+(productQuery?'No encontramos productos con ese nombre.':'Escribí el nombre del producto para buscar.')+'</div></div>':'';
   let actions=canEdit?'<button class="btn primary" data-action="send" data-id="'+id+'" '+(lines.length?'':'disabled')+'>Enviar a cocina →</button>':'';
-  if(x&&x.state==='ready'&&role!=='cocina')actions+='<button class="btn green" data-action="delivered" data-id="'+x.id+'">✓ Marcar entregado</button>';
+  if(x&&x.state==='ready'&&role==='mozo')actions+='<button class="btn green" data-action="delivered" data-id="'+x.id+'">✓ Marcar entregado</button>';
   if(role==='encargada')actions+='<button class="btn secondary" data-action="checkout" data-id="'+id+'">Cobrar mesa</button>';
   let guest=role==='cocina'?'':'<div class="modal-section"><h3>Comensales</h3><div class="guest-control"><button class="round" data-action="guests" data-id="'+id+'" data-n="-1">−</button><b>'+t.guests+'</b><button class="round" data-action="guests" data-id="'+id+'" data-n="1">+</button><small class="waiter">Atiende '+esc(t.waiter)+'</small></div></div>';
   let orderSection=lines.length?'<div class="modal-section"><h3>Pedido actual</h3><div class="order-list">'+order+'</div></div>':'';
@@ -84,6 +84,10 @@ function sendToKitchen(id) {
 function updateTicket(id, state) {
   let x=tables.flatMap(t=>t.tickets).find(q=>q.id===id);
   if(!x)return;
+  if(state==='delivered'&&role!=='mozo') {
+    notify('Solo el mozo puede marcar el pedido como entregado desde la mesa.', true);
+    return;
+  }
   x.state=state;
   if(modal.open)modal.close();
   render();
