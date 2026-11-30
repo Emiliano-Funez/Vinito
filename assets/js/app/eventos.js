@@ -128,7 +128,7 @@ document.addEventListener('submit', e=> {
     e.preventDefault();
     let f=new FormData(e.target);
     products.push({
-      id:Math.max(...products.map(x=>x.id))+1, name:String(f.get('name')).trim(), code:String(f.get('code')).trim(), category:f.get('category'), price:Number(f.get('price')), stock:Number(f.get('stock')), min:Number(f.get('min')), active:true
+      id:Math.max(...products.map(x=>x.id))+1, name:String(f.get('name')).trim(), category:f.get('category'), price:Number(f.get('price')), stock:Number(f.get('stock')), min:Number(f.get('min')), active:true
     });
     modal.close();
     render();
