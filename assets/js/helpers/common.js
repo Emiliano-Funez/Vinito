@@ -47,6 +47,6 @@ function stateLabel(s) {
 
 }
 function header(kicker, title, desc, actions) {
-  return '<div class="page-head"><div><small class="eyebrow">'+kicker+'</small><h1>'+title+'</h1><p>'+desc+'</p></div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
+  return '<div class="page-head"><div><small class="eyebrow">'+kicker+'</small><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>';
 
 }
