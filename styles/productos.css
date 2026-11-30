@@ -1,0 +1,3 @@
+.stock-add-button{white-space:nowrap}
+.delete-product{padding:7px 12px;border:1px solid #edcfc9;border-radius:7px;color:var(--brick);background:var(--redbg);white-space:nowrap}
+.delete-product:hover{background:#f2ded9}

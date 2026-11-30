@@ -1,6 +1,7 @@
 /* Hoja principal: importa los estilos en el orden de la cascada original. */
 @import url("foundation.css");
 @import url("components.css");
+@import url("productos.css");
 @import url("responsive-base.css");
 @import url("encargada.css");
 @import url("arqueo.css");

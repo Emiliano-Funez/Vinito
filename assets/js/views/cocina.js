@@ -4,7 +4,7 @@ function elapsed(time) {
 
 }
 function kitchenCard(x) {
-  let lines=x.lines.map(l=>'<li><span class="qty">'+l.qty+'×</span><span>'+esc(getProduct(l.product)?.name||'Producto')+(l.note?'<small class="note">'+esc(l.note)+'</small>':'')+'</span></li>').join('');
+  let lines=x.lines.map(l=>'<li><span class="qty">'+l.qty+'×</span><span>'+esc(lineName(l))+(l.note?'<small class="note">'+esc(l.note)+'</small>':'')+'</span></li>').join('');
   let action=x.state==='sent'?'<button class="btn primary small" data-action="accept" data-id="'+x.id+'">Aceptar pedido</button>':x.state==='preparing'?'<button class="btn amber small" data-action="sale" data-id="'+x.id+'">Sale · listo</button>':'<span class="waiter">Esperando que el mozo marque entregado</span>';
   return '<article class="ticket '+(x.id===lastArrival?'new':'')+'"><div class="ticket-head"><div><div class="ticket-table">Mesa '+x.table+'</div><div class="ticket-time">Comanda #'+x.id+'</div></div><div class="ticket-time">Espera<div class="timer" data-time="'+x.sentAt+'">'+elapsed(x.sentAt)+'</div></div></div><ul class="ticket-lines">'+lines+'</ul><div class="ticket-foot"><span class="waiter">Mozo: '+esc(x.waiter)+'</span>'+action+'</div></article>';
 

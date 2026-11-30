@@ -14,8 +14,8 @@ function openTable(id, keepSearch) {
 
   }
   let x=getCurrent(t), lines=x?x.lines:[], canEdit=role!=='cocina'&&(!x||x.state==='draft');
-  let order=lines.map(l=>'<div class="order-item"><span>'+l.qty+' × '+esc(getProduct(l.product)?.name)+'</span><b>'+cash((getProduct(l.product)?.price||0)*l.qty)+'</b></div>').join('');
-  let availableProducts=products.filter(p=>p.active&&p.stock>0);
+  let order=lines.map(l=>'<div class="order-item"><span>'+l.qty+' × '+esc(lineName(l))+'</span><b>'+cash(linePrice(l)*l.qty)+'</b></div>').join('');
+  let availableProducts=products.filter(p=>p.stock>0);
   let productQuery=modalProductSearch.trim().toLocaleLowerCase('es-AR');
   let matchingProducts=productQuery?availableProducts.filter(p=>p.name.toLocaleLowerCase('es-AR').includes(productQuery)):[];
   let choices=canEdit?'<div class="modal-section"><h3>Agregar productos</h3><input class="input modal-search" id="productSearch" data-table="'+id+'" type="search" placeholder="Buscar producto por nombre" aria-label="Buscar producto por nombre" value="'+esc(modalProductSearch)+'"><div class="menu-list" id="productResults">'+matchingProducts.map(p=>productOptionMarkup(p,id)).join('')+'</div><div class="empty" id="noProductResults" '+(matchingProducts.length?'hidden':'')+'>'+(productQuery?'No encontramos productos con ese nombre.':'Escribí el nombre del producto para buscar.')+'</div></div>':'';
@@ -56,7 +56,7 @@ function addItem(tableId, productId, quantity) {
   let x=ensureDraft(t), line=x.lines.find(q=>q.product===productId);
   if(line)line.qty+=amount;
   else x.lines.push({
-    product:productId, qty:amount, note:''
+    product:productId, name:p.name, price:p.price, qty:amount, note:''
   });
   render();
   openTable(tableId, true);
@@ -95,7 +95,7 @@ function updateTicket(id, state) {
 
 }
 function tableTotal(t) {
-  return t.tickets.flatMap(x=>x.lines).reduce((a, l)=>a+(getProduct(l.product)?.price||0)*l.qty, 0);
+  return t.tickets.flatMap(x=>x.lines).reduce((a, l)=>a+linePrice(l)*l.qty, 0);
 
 }
 function checkout(id) {
@@ -113,7 +113,7 @@ function confirmPay(id) {
   }
   let method=modalBody.querySelector('[name=pay]:checked')?.value||'Efectivo';
   register.sales.unshift({
-    table:id, waiter:t.waiter, total:tableTotal(t), method:method, time:cashTimeLabel(new Date().toISOString()), detail:t.tickets.flatMap(x=>x.lines).map(l=>l.qty+' × '+getProduct(l.product)?.name).join(', ')||'Consumo del salón'
+    table:id, waiter:t.waiter, total:tableTotal(t), method:method, time:cashTimeLabel(new Date().toISOString()), detail:t.tickets.flatMap(x=>x.lines).map(l=>l.qty+' × '+lineName(l)).join(', ')||'Consumo del salón'
   });
   saveCashRegisters();
   t.occupied=false;

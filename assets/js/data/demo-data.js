@@ -10,17 +10,17 @@ const navItems=[{
   id:'ticket', name:'Ticket', icon:'▧', roles:['encargada']
 } ];
 const products=[{
-  id:1, name:'Milanesa napolitana', category:'Platos', price:12800, stock:12, min:4, active:true
+  id:1, name:'Milanesa napolitana', category:'Platos', price:12800, stock:12
 }, {
-  id:2, name:'Ravioles de verdura', category:'Platos', price:10500, stock:3, min:4, active:true
+  id:2, name:'Ravioles de verdura', category:'Platos', price:10500, stock:3
 }, {
-  id:3, name:'Empanadas de carne', category:'Entradas', price:1800, stock:24, min:8, active:true
+  id:3, name:'Empanadas de carne', category:'Entradas', price:1800, stock:24
 }, {
-  id:4, name:'Gaseosa línea Coca', category:'Bebidas', price:2600, stock:18, min:6, active:true
+  id:4, name:'Gaseosa línea Coca', category:'Bebidas', price:2600, stock:18
 }, {
-  id:5, name:'Vino de la casa', category:'Vinos', price:7400, stock:2, min:4, active:true
+  id:5, name:'Vino de la casa', category:'Vinos', price:7400, stock:2
 }, {
-  id:6, name:'Flan casero', category:'Postres', price:3900, stock:0, min:3, active:true
+  id:6, name:'Flan casero', category:'Postres', price:3900, stock:0
 } ];
 const stamp=Date.now();
 function ticket(id, table, waiter, state, mins, lines) {
@@ -68,4 +68,5 @@ tables[6].tickets=[ticket(106, 7, 'Mateo', 'sent', 5, [{
   product:3, qty:5, note:''
 }])];
 let role='encargada', view='mesas', filter='Todas', nextId=107, lastArrival=106;
+let nextProductId=7;
 let modalProductSearch='';

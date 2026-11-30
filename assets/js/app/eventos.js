@@ -63,13 +63,9 @@ document.addEventListener('click', e=> {
     }
 
   }
-  else if(a==='toggle-product') {
-    let p=getProduct(id);
-    p.active=!p.active;
-    render();
-    notify('Disponibilidad actualizada.');
-
-  }
+  else if(a==='add-stock')addStock(id);
+  else if(a==='delete-product')requestProductDelete(id);
+  else if(a==='confirm-delete-product')deleteProduct(id);
   else if(a==='new-product')newProduct();
   else if(a==='open-cash')openCashRegister();
   else if(a==='close-cash')closeCashRegister();
@@ -93,7 +89,7 @@ document.addEventListener('input', e=> {
   if(e.target.id==='productSearch') {
     modalProductSearch=e.target.value;
     let query=modalProductSearch.trim().toLocaleLowerCase('es-AR');
-    let matches=query?products.filter(p=>p.active&&p.stock>0&&p.name.toLocaleLowerCase('es-AR').includes(query)):[];
+    let matches=query?products.filter(p=>p.stock>0&&p.name.toLocaleLowerCase('es-AR').includes(query)):[];
     let results=$('#productResults');
     if(results)results.innerHTML=matches.map(p=>productOptionMarkup(p,Number(e.target.dataset.table))).join('');
     let empty=$('#noProductResults');
@@ -124,11 +120,24 @@ document.addEventListener('change', e=> {
 
 });
 document.addEventListener('submit', e=> {
-  if(e.target.id==='productForm') {
+  if(e.target.id==='stockForm') {
+    e.preventDefault();
+    let f=new FormData(e.target), product=getProduct(Number(e.target.dataset.productId)), amount=Number(f.get('quantity'));
+    if(!product||!Number.isInteger(amount)||amount<1) {
+      notify('Ingresá una cantidad válida de unidades.', true);
+      return;
+    }
+    product.stock+=amount;
+    modal.close();
+    render();
+    notify('Se sumaron '+amount+' unidades. Stock actual: '+product.stock+'.');
+
+  }
+  else if(e.target.id==='productForm') {
     e.preventDefault();
     let f=new FormData(e.target);
     products.push({
-      id:Math.max(...products.map(x=>x.id))+1, name:String(f.get('name')).trim(), category:f.get('category'), price:Number(f.get('price')), stock:Number(f.get('stock')), min:Number(f.get('min')), active:true
+      id:nextProductId++, name:String(f.get('name')).trim(), category:f.get('category'), price:Number(f.get('price')), stock:Number(f.get('stock')), min:Number(f.get('min'))
     });
     modal.close();
     render();

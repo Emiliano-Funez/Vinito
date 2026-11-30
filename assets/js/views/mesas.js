@@ -5,7 +5,7 @@ function renderNav() {
 
 }
 function tableCard(t, i) {
-  let s=tableState(t), x=getCurrent(t), total=t.tickets.flatMap(q=>q.lines).reduce((a, l)=>a+(getProduct(l.product)?.price||0)*l.qty, 0);
+  let s=tableState(t), x=getCurrent(t), total=t.tickets.flatMap(q=>q.lines).reduce((a, l)=>a+linePrice(l)*l.qty, 0);
   let sub=x?'Comanda #'+x.id+' · '+(x.state==='ready'?'retirar':x.state==='delivered'?'entregado':'en cocina'):t.occupied?'Esperando pedido':'Tocar para abrir';
   return '<button class="table-card '+s+'" data-action="table" data-id="'+t.id+'" style="animation-delay:'+i*25+'ms"><span class="table-top"><span class="table-no">Mesa '+t.id+'</span><span class="badge '+s+'-badge">'+tableLabel(t)+'</span></span><span class="table-guests">'+(t.occupied?t.guests+' comensales · '+esc(t.waiter):'Disponible para clientes')+'</span><span class="table-meta"><span>'+sub+'</span><b>'+(total?cash(total):'')+'</b></span></button>';
 

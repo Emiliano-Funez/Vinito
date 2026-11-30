@@ -13,6 +13,14 @@ function getProduct(id) {
   return products.find(p=>p.id===id);
 
 }
+function lineName(line) {
+  return line.name||getProduct(line.product)?.name||'Producto';
+
+}
+function linePrice(line) {
+  return Number.isFinite(line.price)?line.price:(getProduct(line.product)?.price||0);
+
+}
 function getCurrent(t) {
   return t.tickets.filter(x=>x.state!=='delivered').at(-1);
 

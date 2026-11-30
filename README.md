@@ -5,10 +5,12 @@ La aplicación está hecha como una sola página: el archivo index.html contiene
 ## Dónde encontrar cada cosa
 
 - index.html: estructura general y enlaces a los archivos.
-- styles/: estilos separados por base, componentes, vista de encargada, Arqueo, lectura y pantallas chicas. styles/styles.css es el archivo principal que los importa; para cambiar un estilo, editá el archivo de su tema.
+- styles/: estilos separados por base, componentes, Productos, Arqueo, lectura y pantallas chicas. styles/styles.css es el archivo principal que los importa; para cambiar un estilo, editá el archivo de su tema.
 - assets/js/data/demo-data.js: mesas y productos de muestra.
 - assets/js/helpers/caja.js: aperturas, cierres e historial de arqueos guardados en este navegador.
 - assets/js/helpers/common.js: funciones compartidas de formato, estado y encabezados.
+- assets/js/app/inventario.js: reposición de stock y eliminación de productos.
+- assets/logo/: logo del bodegón usado como ícono de la pestaña.
 - assets/js/components/: elementos reutilizables, como ventanas y avisos.
 - assets/js/views/: contenido que dibuja cada pantalla.
 - assets/js/app/: estado de navegación, pedidos, acciones y eventos.
