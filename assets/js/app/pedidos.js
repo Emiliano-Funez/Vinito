@@ -13,7 +13,7 @@ function openTable(id, keepSearch) {
     return;
 
   }
-  let x=getCurrent(t), lines=x?x.lines:[], canEdit=role!=='cocina'&&(!x||x.state==='draft');
+  let x=getCurrent(t), lines=x?x.lines:[], canEdit=role!=='cocina'&&(!x||x.state==='draft'||role==='mozo');
   let order=lines.map(l=>'<div class="order-item"><span>'+l.qty+' × '+esc(lineName(l))+'</span><b>'+cash(linePrice(l)*l.qty)+'</b></div>').join('');
   let availableProducts=products.filter(p=>p.stock>0);
   let productQuery=modalProductSearch.trim().toLocaleLowerCase('es-AR');
