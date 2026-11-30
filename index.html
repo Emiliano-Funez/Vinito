@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#731d24">
+  <title>Vinito · Gestión del bodegón</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <script src="assets/js/data/demo-data.js" defer></script>
+  <script src="assets/js/helpers/caja.js" defer></script>
+  <script src="assets/js/helpers/common.js" defer></script>
+  <script src="assets/js/views/mesas.js" defer></script>
+  <script src="assets/js/views/cocina.js" defer></script>
+  <script src="assets/js/views/productos.js" defer></script>
+  <script src="assets/js/views/arqueo.js" defer></script>
+  <script src="assets/js/views/ticket.js" defer></script>
+  <script src="assets/js/app/render.js" defer></script>
+  <script src="assets/js/components/notificaciones.js" defer></script>
+  <script src="assets/js/components/modal.js" defer></script>
+  <script src="assets/js/app/pedidos.js" defer></script>
+  <script src="assets/js/app/eventos.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">V</span><span><b>vinito</b><small>gestión de salón</small></span></a>
+      <p class="nav-caption">OPERACIÓN</p><nav id="nav" aria-label="Navegación principal"></nav>
+      <div class="side-bottom"><span class="online">● Sistema en línea</span><small>Prototipo · datos de muestra</small></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">V</span><b>vinito</b></div>
+        <div class="restaurant"><small>BODEGÓN</small><b>El buen encuentro</b></div>
+        <div class="top-actions"><span class="cash-pill" id="cashPill"></span>
+          <label class="sr-only" for="role">Vista de perfil</label>
+          <select id="role" aria-label="Cambiar vista de perfil"><option value="encargada">Encargada</option><option value="mozo">Mozo</option><option value="cocina">Cocina</option></select>
+          <span class="user"><i id="avatar">S</i><span><b id="userName">Sofía</b><small id="userRole">Encargada</small></span></span>
+        </div>
+      </header>
+      <div class="content" id="content" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="modal"><div class="modal-card"><div class="modal-head"><div><small id="modalEyebrow"></small><h2 id="modalTitle"></h2></div><button class="close" data-action="close" aria-label="Cerrar">×</button></div><div id="modalBody"></div></div></dialog>
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

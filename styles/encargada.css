@@ -1,0 +1,66 @@
+body.manager-tables .table-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.manager-tables .table-card{display:flex;min-height:0;aspect-ratio:1/1;flex-direction:column;justify-content:space-between;padding:22px;border-radius:14px}
+body.manager-tables .table-no{font-size:30px}
+body.manager-tables .badge{padding:7px 10px;font-size:12px}
+body.manager-tables .table-guests{margin:16px 0 14px;font-size:16px}
+body.manager-tables .table-meta{gap:8px;padding-top:13px;font-size:13px}
+body.manager-tables .page-head h1{font-size:clamp(34px,3.6vw,44px)}
+body.manager-tables .page-head p{font-size:15px}
+body.manager-tables .section-head h2{font-size:23px}
+body.manager-tables .section-head p{font-size:14px}
+body.manager-tables .btn{min-height:48px;padding:0 17px;font-size:13px}
+body.manager-tables .modal-card h2{font-size:26px}
+body.manager-tables .modal-section h3{font-size:14px}
+@media(max-width:1050px){
+  body.manager-tables .table-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  body.manager-tables .table-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body.manager-tables .table-card{padding:15px}
+  body.manager-tables .table-no{font-size:21px}
+  body.manager-tables .table-guests{font-size:11px}
+}
+@media(max-width:540px){
+  body.manager-tables .table-card{padding:11px}
+  body.manager-tables .table-no{font-size:20px}
+  body.manager-tables .badge{padding:5px 7px;font-size:9px}
+  body.manager-tables .table-guests{margin:11px 0 9px;font-size:12px}
+  body.manager-tables .table-meta{padding-top:9px;font-size:10px}
+  body.manager-tables .page-head h1{font-size:34px}
+  body.manager-tables .page-head p{font-size:14px}
+  body.manager-tables .section-head h2{font-size:20px}
+  body.manager-tables .section-head p{font-size:12px}
+  body.manager-tables .btn{min-height:44px;padding:0 12px;font-size:11px}
+}
+body.manager-tables #modal{width:min(720px,calc(100% - 24px));max-height:90vh}
+body.manager-tables #modal .modal-card{max-height:90vh;padding:25px}
+body.manager-tables #modal .modal-head{margin-bottom:19px}
+body.manager-tables #modal .modal-head small{font-size:13px}
+body.manager-tables #modal .modal-head h2{font-size:36px}
+body.manager-tables #modal .close{width:42px;height:42px;font-size:30px}
+body.manager-tables #modal .waiter{font-size:15px;line-height:1.5}
+body.manager-tables #modal .modal-section{margin-top:20px}
+body.manager-tables #modal .modal-section h3{margin-bottom:11px;font-size:18px}
+body.manager-tables #modal .guest-control b{font-size:20px}
+body.manager-tables #modal .guest-control .round{width:42px;height:42px;font-size:20px}
+body.manager-tables #modal .order-item{padding:12px;font-size:15px}
+body.manager-tables #modal .menu-item{padding:12px;font-size:15px}
+body.manager-tables #modal .menu-item small{font-size:12px}
+body.manager-tables #modal .menu-item[hidden]{display:none}
+body.manager-tables #modal .menu-item .round{width:42px;height:42px;font-size:20px}
+body.manager-tables #modal .modal-search{width:100%;min-height:46px;margin-bottom:10px;font-size:15px}
+body.manager-tables #modal .empty{font-size:14px}
+body.manager-tables #modal .modal-actions{gap:10px;margin-top:18px;padding-top:15px}
+body.manager-tables #modal .modal-actions .btn{min-height:56px;padding:0 19px;font-size:17px}
+body.manager-tables #modal .field label{font-size:14px}
+body.manager-tables #modal .input,body.manager-tables #modal .select{min-height:45px;font-size:14px}
+body.manager-tables #modal .pay-options label{padding:11px;font-size:14px}
+@media(max-width:540px){
+  body.manager-tables #modal .modal-card{padding:18px}
+  body.manager-tables #modal .modal-head h2{font-size:30px}
+  body.manager-tables #modal .waiter{font-size:14px}
+  body.manager-tables #modal .modal-section h3{font-size:16px}
+  body.manager-tables #modal .menu-item{font-size:13px}
+  body.manager-tables #modal .menu-item small{font-size:11px}
+  body.manager-tables #modal .modal-actions .btn{min-height:50px;padding:0 12px;font-size:14px}
+}
